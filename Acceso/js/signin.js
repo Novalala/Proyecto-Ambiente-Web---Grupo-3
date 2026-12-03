@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function(){
     });
 
     //Validar el formulario
-    formulario.addEventListener("submit", function(event){
+    formulario.addEventListener("submit", async function(event){
         event.preventDefault();
         // Limpiar errores anteriores
         const campos = formulario.querySelectorAll("input, select");
@@ -74,9 +74,37 @@ document.addEventListener("DOMContentLoaded", function(){
             mensaje.classList.remove("d-none");
 
         }else{
-            mensaje.textContent = "¡Validación exitosa! Los datos están completos y son válidos";
-            mensaje.classList.add("alert-success");
+            //Enviar los datos al servidor
+            const datos = new FormData(formulario);
+            try{
+                const respuesta = await fetch("../php/registro.php", {
+                method: "POST",
+                body: datos
+            });
+
+            const resultado = await respuesta.json();
+            mensaje.textContent = resultado.mensaje;
+
+            if (resultado.success){
+                mensaje.classList.add("alert-success");
+                formulario.reset();
+
+                //Redirigir al login después de un registro exitoso
+                setTimeout(function () {
+                    window.location.href = "login.html";
+                }, 2000);
+
+            } else{
+                mensaje.classList.add("alert-danger");
+            }
             mensaje.classList.remove("d-none");
+
+            } catch (error){
+                mensaje.textContent = "No fue posible conectar con el servidor";
+                mensaje.classList.add("alert-danger");
+                mensaje.classList.remove("d-none");
+                console.error(error);
+            }
         }
     });
 });
