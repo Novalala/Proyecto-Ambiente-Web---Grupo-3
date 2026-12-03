@@ -136,3 +136,26 @@ footer {
     color: var(--blanco);
     text-align: center;
 }
+
+/*Estados*/
+.estado {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estado-activo {
+    background-color: #fce4e4;
+    color: #c62828;
+}
+
+.estado-programado {
+    background-color: #fff3cd;
+    color: #946200;
+}
+
+.estado-finalizado {
+    background-color: #d1e7dd;
+    color: #146c43;
+}

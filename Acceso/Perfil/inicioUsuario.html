@@ -9,8 +9,192 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!--Links propios-->
     <link rel="stylesheet" href="../css/panel.css">
+    <script src="../js/inicioUsuario.js" defer></script>
 </head>
 <body>
-    <h2>Hola</h2>
+    <!--Barra de navegacion-->
+    <header>
+        <div class="barra">
+            <div class="barra-logo">
+                <img src="../../img/logo.png"
+                     alt="Logo de Cortes de Agua Costa Rica"
+                     class="logo">
+                <strong>Cortes de Agua</strong>
+            </div>
+
+            <nav>
+                <a href="inicioUsuario.html" class="activo">Inicio</a>
+                <a href="../ConsultarCorte/historialcortes.html">Historial de Cortes</a>
+                <a href="../ConsultarCorte/interrupciones.html">Cortes de agua</a>
+                <a href="#notificaciones">Notificaciones</a>
+                <a href="../Perfil/perfil.html">Perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container mt-4 header-section" id="inicio">
+            <div>
+                <h2><strong>¡Bienvenido a Cortes de Agua Costa Rica!</strong></h2>
+                <p>Consulte los cortes de agua que afectan su comunidad y mantengase informado sobre los próximos avisos</p>
+            </div>
+        </div>
+
+        <!--Resumen de cortes-->
+        <div class="contenedor mt-4">
+            <div class="card resumen-1">
+                <div class="card-body resumen-container">
+                    <div class="resumen-superior">
+                        <img src="../../img/corteProgramado.png" alt="Corte programado" class="resumen-logo">
+                        <div class="resumen-resultado">
+                            2
+                        </div>
+                    </div>
+                    <h5 class="card-title"><strong>Cortes Programados</strong></h5>
+                </div>
+            </div>
+
+            <!--Cortes activos-->
+            <div class="card resumen-2">
+                <div class="card-body resumen-container">
+                    <div class="resumen-superior">
+                        <img src="../../img/corteActivo.png" alt="Corte activo" class="resumen-logo">
+                        <div class="resumen-resultado">
+                            1
+                        </div>
+                    </div>
+                    <h5 class="card-title"><strong>Cortes Activos</strong></h5>
+                </div>
+            </div>
+
+            <!--Cortes finalizados-->
+            <div class="card resumen-3">
+                <div class="card-body resumen-container">
+                    <div class="resumen-superior">
+                        <img src="../../img/corteFinalizado.png" alt="Corte finalizado" class="resumen-logo">
+                        <div class="resumen-resultado">
+                            3
+                        </div>
+                    </div>
+                    <h5 class="card-title"><strong>Cortes Finalizados</strong></h5>
+                </div>
+            </div>
+        </div>
+
+        <!--Cortes de agua en mi zona-->
+        <section class="container mt-5" id="cortes">
+            <div class="titulo-seccion">
+                <div>
+                    <h3><strong>Cortes en mi zona</strong></h3>
+                    <p>
+                        Cortes registrados para su comunidad:
+                        <strong>San José, Desamparados, San Miguel</strong>
+                    </p>
+                </div>
+                <a href="../ConsultarCorte/interrupciones.html" class="btn btn-consultar">Consultar todos</a>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <!--Corte activo-->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tarjeta-corte h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="estado estado-activo">Activo</span>
+                                <small class="text-muted">Corte #001</small>
+                            </div>
+                            <h5 class="card-title"><strong>Desamparados, San Miguel</strong></h5>
+                            <p class="detalle-corte">
+                                <strong>Ubicación:</strong>
+                                San José, Desamparados, San Miguel
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Fecha:</strong>
+                                03/12/2026
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Horario:</strong>
+                                6:00 a. m. - 10:00 a. m.
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Motivo:</strong>
+                                Mantenimiento de tubería principal
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Duración estimada:</strong>
+                                4 horas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Corte programado-->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tarjeta-corte h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="estado estado-programado">Programado</span>
+                                <small class="text-muted">Corte #002</small>
+                            </div>
+                            <h5 class="card-title"><strong>San Miguel, Desamparados</strong></h5>
+                            <p class="detalle-corte">
+                                <strong>Ubicación:</strong>
+                                San José, Desamparados, San Miguel
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Fecha:</strong>
+                                05/12/2026
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Horario:</strong>
+                                8:00 a. m. - 12:00 p. m.
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Motivo:</strong>
+                                Trabajos de mantenimiento.
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Duración estimada:</strong>
+                                4 horas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Corte finalizado-->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tarjeta-corte h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="estado estado-finalizado">Finalizado</span>
+                                <small class="text-muted">Corte #003</small>
+                            </div>
+                            <h5 class="card-title"><strong>San Rafael, Desamparados</strong></h5>
+                            <p class="detalle-corte">
+                                <strong>Ubicación:</strong>
+                                San José, Desamparados, San Rafael
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Fecha:</strong>
+                                01/12/2026
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Horario:</strong>
+                                7:00 a. m. - 9:00 a. m.
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Motivo:</strong>
+                                Reparación de tubería.
+                            </p>
+                            <p class="detalle-corte">
+                                <strong>Duración estimada:</strong>
+                                2 horas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
