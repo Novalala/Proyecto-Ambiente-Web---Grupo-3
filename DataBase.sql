@@ -15,3 +15,18 @@ CREATE TABLE usuarios (
     rol ENUM('Admin', 'Usuario') NOT NULL DEFAULT 'Usuario',
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE cortes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(30) NOT NULL,
+    provincia_corte VARCHAR(30) NOT NULL,
+    canton_corte VARCHAR(30) NOT NULL,
+    distrito_corte VARCHAR(30) NOT NULL,
+    fecha_inicio DATE NOT NULL,
+    hora_inicio TIME NOT NULL,
+    fecha_fin DATE NOT NULL,
+    hora_fin TIME NOT NULL,
+    estado VARCHAR(30) NOT NULL,
+    razon VARCHAR(255) NOT NULL,
+    borrado BOOLEAN NOT NULL DEFAULT FALSE
+);

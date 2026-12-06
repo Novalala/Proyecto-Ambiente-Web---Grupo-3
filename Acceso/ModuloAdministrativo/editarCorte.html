@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!--Links propios-->
     <link rel="stylesheet" href="../css/panel.css">
-    <script src=""></script>
+    <script src="../js/editarCorte.js"></script>
 </head>
 <header>
     <div class="barra">
@@ -34,7 +34,7 @@
             <p>Aquí puedes editar los detalles de un corte de agua programado.</p>
         </div>
         <div>
-            <a href="../ModuloAdministrativo/gestionCortes.html" class="btn btn-success">Guardar</a>
+            <button type="button" id="btnGuardar" class="btn btn-success">Guardar</button>
             <a href="../ModuloAdministrativo/gestionCortes.html" class="btn btn-secondary">Cancelar</a>
         </div>
     </div>
@@ -72,6 +72,16 @@
                 </div>
 
                 <div class="col-12">
+                    <label for="fechaFin" class="form-label">Fecha de fin</label>
+                    <input type="date" id="fechaFin" class="form-control">
+                </div>
+
+                <div class="col-12">
+                    <label for="horaFin" class="form-label">Hora de fin</label>
+                    <input type="time" id="horaFin" class="form-control">
+                </div>
+
+                <div class="col-12">
                     <label for="estado" class="form-label">Estado</label>
                     <select id="estado" class="form-select">
                         <option value="">Seleccione estado</option>
@@ -95,3 +105,4 @@
         </form>
     </div>
 </body>
+</html>

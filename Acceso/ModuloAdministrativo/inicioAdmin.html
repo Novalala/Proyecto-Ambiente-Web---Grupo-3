@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!--Links propios-->
     <link rel="stylesheet" href="../css/panel.css">
-    <script src=""></script>
+    <script src="../js/inicioAdmin.js"></script>
 </head>
 <header>
     <div class="barra">
@@ -85,27 +85,11 @@
             </thead>
             <tbody id="tablaCortes">
                 <!-- Datos de cortes -->
-                <tr>
-                    <td>1</td>
-                    <td>San José, Desamparados, San Miguel</td>
-                    <td>2026-11-01 6:00</td>
-                    <td>2026-11-01 9:00</td>
-                    <td>Publicado</td>
-                    <td>Programado</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Alajuela, San Carlos, La Fortuna</td>
-                    <td>2026-11-03 8:00</td>
-                    <td>2026-11-03 12:00</td>
-                    <td>Borrador</td>
-                    <td>Activo</td>
-                </tr>
             </tbody>
         </table>
     </div>
     <div class="container mt-4">
-        <p>Mostrando 2 de 2 registros</p>
+        <p id="contadorRegistros">Cargando registros...</p>
     </div>
 </body>
 
