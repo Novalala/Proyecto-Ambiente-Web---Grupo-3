@@ -10,14 +10,14 @@
     <!--Links propios-->
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../js/ubicaciones.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
     <script src="../js/historialcortes.js" defer></script>
 </head>
 
-<body>
-    <!--Barra de navegacion-->
+<body data-modulo="usuario">
     <nav class="navbar navbar-expand-md app-navbar">
         <div class="container">
-            <a class="navbar-brand" href="inicio.html">
+            <a class="navbar-brand" href="../Perfil/inicioUsuario.html">
                 <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="nav-logo">
                 Cortes de Agua
             </a>
@@ -26,10 +26,12 @@
             </button>
             <div class="collapse navbar-collapse" id="menuPrincipal">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="inicio.html">Inicio</a></li>
-                    <a class="nav-link active" aria-current="page" href="historialcortes.html">Historial</a>
-                    <li class="nav-item"><a class="nav-link" href="notificaciones.html">Notificaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/inicioUsuario.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../ConsultarCorte/interrupciones.html">Cortes de agua</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="../ConsultarCorte/historialcortes.html">Historial</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/notificaciones.html">Notificaciones <span class="badge rounded-pill nav-badge d-none" id="navNoLeidas"></span></a></li>
                     <li class="nav-item"><a class="nav-link" href="../Perfil/perfil.html">Perfil</a></li>
+                    <li class="nav-item d-none" id="navModoAdmin"><a class="nav-link" href="../ModuloAdministrativo/inicioAdmin.html">Modo admin</a></li>
                 </ul>
             </div>
         </div>
@@ -38,7 +40,7 @@
     <main class="app-page container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="inicio.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="../Perfil/inicioUsuario.html">Inicio</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Historial de cortes</li>
             </ol>
         </nav>
@@ -49,14 +51,20 @@
         <!--filtros-->
         <form id="filtrosForm" class="app-card filters-card" novalidate>
             <div class="row g-3 align-items-end">
-                <div class="col-sm-6 col-lg-3">
+                <div class="col-sm-6 col-lg-2">
                     <label for="filtroProvincia" class="form-label">Provincia</label>
                     <select class="form-select" id="filtroProvincia"></select>
                 </div>
-                <div class="col-sm-6 col-lg-3">
+                <div class="col-sm-6 col-lg-2">
                     <label for="filtroCanton" class="form-label">Cantón</label>
                     <select class="form-select" id="filtroCanton" disabled>
                         <option value="">Todos los cantones</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label for="filtroDistrito" class="form-label">Distrito</label>
+                    <select class="form-select" id="filtroDistrito" disabled>
+                        <option value="">Todos los distritos</option>
                     </select>
                 </div>
                 <div class="col-sm-6 col-lg-2">
@@ -107,20 +115,5 @@
         <p class="footer-text text-center">Infórmate - Prepárate - Conecta</p>
     </main>
 
-    <!--detalle-->
-    <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="tituloDetalle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5" id="tituloDetalle">Detalle del corte</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body" id="contenidoDetalle"></div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-login" data-bs-dismiss="modal">Cerrar</button>
-                </div>
-            </div>
-        </div>
-    </div>
 </body>
 </html>

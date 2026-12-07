@@ -24,8 +24,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let zonas = [];
 
-    /*Selects de ubicacion*/
-    llenarProvincias(zonaProvincia);
+
+    llenarProvincias(zonaProvincia).catch(() => {
+        errorZona.textContent = "No se pudieron cargar las provincias. Recarga la página.";
+        errorZona.classList.remove("d-none");
+    });
     zonaProvincia.addEventListener("change", () => {
         llenarCantones(zonaProvincia.value, zonaCanton, "Toda la provincia");
         actualizarCamposZona();
@@ -35,12 +38,16 @@ document.addEventListener("DOMContentLoaded", () => {
     /*Distrito y comunidad solo se habilitan al elegir canton*/
     function actualizarCamposZona(){
         const hayCanton = zonaCanton.value !== "";
-        zonaDistrito.disabled = !hayCanton;
+        llenarDistritos(zonaCanton.value, zonaDistrito, "Todo el cantón");
         zonaComunidad.disabled = !hayCanton;
         if (!hayCanton){
-            zonaDistrito.value = "";
             zonaComunidad.value = "";
         }
+    }
+
+
+    function textoElegido(select){
+        return select.value ? select.options[select.selectedIndex].text : "";
     }
 
     /*Texto legible de una zona*/
@@ -52,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return [z.provincia, z.canton, z.distrito, z.comunidad].map(v => (v || "").toLowerCase()).join("|");
     }
 
-    /*Dibuja la lista de zonas agregadas*/
+
     function renderZonas(){
         listaZonas.innerHTML = "";
         zonas.forEach((z, i) => {
@@ -82,10 +89,14 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+
         const nueva = {
-            provincia: zonaProvincia.value,
-            canton: zonaCanton.value,
-            distrito: zonaDistrito.value.trim(),
+            provincia_id: zonaProvincia.value,
+            provincia: textoElegido(zonaProvincia),
+            canton_id: zonaCanton.value,
+            canton: textoElegido(zonaCanton),
+            distrito_id: zonaDistrito.value,
+            distrito: textoElegido(zonaDistrito),
             comunidad: zonaComunidad.value.trim()
         };
 
@@ -124,9 +135,13 @@ document.addEventListener("DOMContentLoaded", () => {
         tipoRestablecimiento.checked = p.tipos.restablecimiento;
         canalWeb.checked = p.canales.web;
         canalCorreo.checked = p.canales.correo;
-        document.getElementById("correoDestino").textContent = `Se enviarán a ${usuario.correo}`;
+
+        document.getElementById("correoDestino").textContent = `Se enviarán a ${usuario.correo} cuando el servicio de correo esté activo`;
         renderZonas();
         actualizarInterruptor();
+    }).catch(() => {
+
+        mostrarMensaje(mensaje, "No se pudieron cargar tus preferencias. Recarga la página.", "danger");
     });
 
     /*Guardar preferencias*/

@@ -10,13 +10,13 @@
     <!--Links propios-->
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../js/ubicaciones.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
 </head>
 
-<body>
-    <!--Barra de navegacion-->
+<body data-modulo="usuario">
     <nav class="navbar navbar-expand-md app-navbar">
         <div class="container">
-            <a class="navbar-brand" href="inicio.html">
+            <a class="navbar-brand" href="../Perfil/inicioUsuario.html">
                 <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="nav-logo">
                 Cortes de Agua
             </a>
@@ -25,10 +25,12 @@
             </button>
             <div class="collapse navbar-collapse" id="menuPrincipal">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="inicio.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="historialcortes.html">Historial</a></li>
-                    <li class="nav-item"><a class="nav-link" href="notificaciones.html">Notificaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/inicioUsuario.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="../ConsultarCorte/interrupciones.html">Cortes de agua</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../ConsultarCorte/historialcortes.html">Historial</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/notificaciones.html">Notificaciones <span class="badge rounded-pill nav-badge d-none" id="navNoLeidas"></span></a></li>
                     <li class="nav-item"><a class="nav-link" href="../Perfil/perfil.html">Perfil</a></li>
+                    <li class="nav-item d-none" id="navModoAdmin"><a class="nav-link" href="../ModuloAdministrativo/inicioAdmin.html">Modo admin</a></li>
                 </ul>
             </div>
         </div>
@@ -37,7 +39,7 @@
     <main class="app-page container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="inicio.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="../Perfil/inicioUsuario.html">Inicio</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Interrupciones del servicio</li>
             </ol>
         </nav>
@@ -48,37 +50,72 @@
         <!--filtros-->
         <form id="formFiltros" class="app-card filters-card" novalidate>
             <ol class="small mb-3 ps-3">
-                <li>Seleccioná tu provincia en el menú desplegable.</li>
-                <li>Elegí tu cantón.</li>
-                <li>(Opcional) Filtrá por distrito si querés más precisión.</li>
+                <li>Buscá por comunidad o ubicación, o usá los filtros.</li>
+                <li>Podés combinar provincia, cantón, distrito, estado y fechas.</li>
+                <li>Tocá "Ver detalles" para ver toda la información de un corte.</li>
             </ol>
 
+            <div class="mb-3">
+                <label for="busqueda" class="form-label">Buscar</label>
+                <input type="search" id="busqueda" class="form-control" placeholder="Ej. San Miguel, Barrio La Capri, Heredia...">
+            </div>
+
             <div class="row g-3 align-items-end">
-                <div class="col-sm-6 col-lg-3">
+                <div class="col-sm-6 col-lg-4">
                     <label for="provincia" class="form-label">Provincia</label>
-                    <select id="provincia" class="form-select" required>
-                        <option value="">Seleccionar provincia</option>
+                    <select id="provincia" class="form-select">
+                        <option value="">Todas las provincias</option>
                     </select>
-                    <div class="invalid-feedback">El campo Provincia es requerido.</div>
                 </div>
 
-                <div class="col-sm-6 col-lg-3">
+                <div class="col-sm-6 col-lg-4">
                     <label for="canton" class="form-label">Cantón</label>
-                    <select id="canton" class="form-select" required disabled>
-                        <option value="">Seleccionar cantón</option>
+                    <!--CAMBIO: el canton ya no es obligatorio-->
+                    <select id="canton" class="form-select" disabled>
+                        <option value="">Todos los cantones</option>
                     </select>
-                    <div class="invalid-feedback">El campo Cantón es requerido.</div>
                 </div>
 
-                <div class="col-sm-6 col-lg-3">
-                    <label for="distrito" class="form-label">Distrito (opcional)</label>
+                <div class="col-sm-6 col-lg-4">
+                    <label for="distrito" class="form-label">Distrito</label>
                     <select id="distrito" class="form-select" disabled>
-                        <option value="">Seleccionar distrito</option>
+                        <option value="">Todos los distritos</option>
                     </select>
                 </div>
 
                 <div class="col-sm-6 col-lg-3">
-                    <button type="submit" class="btn btn-login w-100">Consultar</button>
+                    <label for="estado" class="form-label">Estado</label>
+                    <select id="estado" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="programado">Programado</option>
+                        <option value="activo">Activo</option>
+                        <option value="finalizado">Finalizado</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <label for="tipo" class="form-label">Mostrar</label>
+                    <select id="tipo" class="form-select">
+                        <option value="">Todos los cortes</option>
+                        <option value="proximos">Próximos y activos</option>
+                        <option value="anteriores">Cortes anteriores</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-6 col-lg-2">
+                    <label for="desde" class="form-label">Desde</label>
+                    <input type="date" id="desde" class="form-control">
+                </div>
+
+                <div class="col-sm-6 col-lg-2">
+                    <label for="hasta" class="form-label">Hasta</label>
+                    <input type="date" id="hasta" class="form-control">
+                    <div class="invalid-feedback">Debe ser posterior a "Desde"</div>
+                </div>
+
+                <div class="col-lg-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-login flex-fill">Consultar</button>
+                    <button type="button" class="btn btn-outline-primary flex-fill" id="btnLimpiar">Limpiar</button>
                 </div>
             </div>
         </form>
@@ -96,27 +133,33 @@
                         <tr>
                             <th scope="col">Descripción de la interrupción</th>
                             <th scope="col">Fecha inicio afectación</th>
-                            <th scope="col">Fecha fin afectación</th>
+                            <th scope="col">Fecha fin afectación (estimada)</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col"><span class="visually-hidden">Acciones</span></th>
                         </tr>
                     </thead>
                     <tbody id="cuerpoTabla">
                         <tr class="fila-vacia">
-                            <td colspan="3">
+                            <td colspan="5">
                                 <div class="empty-state">
                                     <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="nav-logo mb-2">
                                     <p class="mb-1"><strong>No hay registros para mostrar</strong></p>
-                                    <p class="mb-0">Elegí una provincia y un cantón para consultar los avisos.</p>
+                                    <p class="mb-0">Cargando avisos...</p>
                                 </div>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+
+            <nav aria-label="Páginas de resultados" class="p-3">
+                <ul class="pagination justify-content-center mb-0" id="paginacion"></ul>
+            </nav>
         </section>
 
         <p class="footer-text text-center">Infórmate - Prepárate - Conecta</p>
     </main>
 
-    <script src="interrupciones.js"></script>
+    <script src="../js/interrupciones.js" defer></script>
 </body>
 </html>

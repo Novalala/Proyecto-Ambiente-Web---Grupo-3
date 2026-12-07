@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--CAMBIO: el idioma de la pagina es espanol-->
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!--Links propios-->
     <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/ubicaciones.js"></script>
     <script src="../js/signin.js"></script>
 </head>
 
@@ -23,7 +25,6 @@
                 <p class="welcome-text">Crea tu cuenta para mantenerte informado</p>
             </div>
 
-            <!--Formulario de registro-->
             <form id="registroForm" novalidate>
                 <div class="mb-3">
                     <label for="nombre" class="form-label">Nombre y apellidos</label>
@@ -41,27 +42,32 @@
                     </div>
                 </div>
 
+
                 <div class="mb-3">
                     <label for="contrasena" class="form-label">Contraseña</label>
-                    <div class="input-group">
-                        <input type="password" class="form-control" id="contrasena" name="contrasena" placeholder="Cree una contraseña segura" required>
+                    <!--CAMBIO: has-validation y mensaje para la regla de contrasena segura-->
+                    <div class="input-group has-validation">
+                        <input type="password" class="form-control" id="contrasena" name="contrasena" placeholder="Cree una contraseña segura" aria-describedby="reglaContrasena" required>
                         <button class="btn btn-outline-secondary" type="button" id="mostrarContrasena">
                             Mostrar
                         </button>
+                        <div class="invalid-feedback">
+                            La contraseña no cumple los requisitos
+                        </div>
                     </div>
+                    <div class="form-text" id="reglaContrasena">Mínimo 8 caracteres, una letra mayúscula y un número.</div>
                 </div>
 
                 <div class="mb-3">
                     <label for="confirmarContrasena" class="form-label">Confirmar contraseña</label>
-                    <div class="input-group">
-                        <input type="password"class="form-control" id="confirmarContrasena" name="confirmarContrasena" placeholder="Escriba nuevamente la contraseña" required>
+                    <div class="input-group has-validation">
+                        <input type="password" class="form-control" id="confirmarContrasena" name="confirmarContrasena" placeholder="Escriba nuevamente la contraseña" required>
                         <button class="btn btn-outline-secondary" type="button" id="mostrarConfirmacion">
                             Mostrar
                         </button>
-                    </div>
-
-                    <div class="invalid-feedback" id="errorConfirmacion">
-                        Las contraseñas deben coincidir
+                        <div class="invalid-feedback" id="errorConfirmacion">
+                            Las contraseñas deben coincidir
+                        </div>
                     </div>
                 </div>
 
@@ -71,13 +77,6 @@
                     <label for="provincia" class="form-label">Provincia</label>
                     <select class="form-select" id="provincia" name="provincia" required>
                         <option value="">Seleccione una provincia</option>
-                        <option>San José</option>
-                        <option>Alajuela</option>
-                        <option>Cartago</option>
-                        <option>Heredia</option>
-                        <option>Guanacaste</option>
-                        <option>Puntarenas</option>
-                        <option>Limón</option>
                     </select>
                     <div class="invalid-feedback">
                         Seleccione una provincia
@@ -86,17 +85,21 @@
 
                 <div class="mb-3">
                     <label for="canton" class="form-label">Cantón</label>
-                    <input type="text" class="form-control" id="canton" name="canton" placeholder="Ingrese su cantón" required>
+                    <select class="form-select" id="canton" name="canton" required disabled>
+                        <option value="">Seleccione un cantón</option>
+                    </select>
                     <div class="invalid-feedback">
-                        Ingrese su cantón
+                        Seleccione su cantón
                     </div>
                 </div>
 
                 <div class="mb-4">
                     <label for="distrito" class="form-label">Distrito</label>
-                    <input type="text" class="form-control" id="distrito" name="distrito" placeholder="Ingrese su distrito" required>
+                    <select class="form-select" id="distrito" name="distrito" required disabled>
+                        <option value="">Seleccione un distrito</option>
+                    </select>
                     <div class="invalid-feedback">
-                        Ingrese su distrito
+                        Seleccione su distrito
                     </div>
                 </div>
 
@@ -104,7 +107,6 @@
                 <div id="mensajeRegistro" class="alert d-none" role="alert" aria-live="polite"></div>
                 <button type="submit" class="btn btn-login w-100">Crear cuenta</button>
 
-                <!--Volver al login-->
                 <a href="login.html" class="btn btn-outline-primary w-100 mt-3">
                     Volver al inicio de sesión
                 </a>

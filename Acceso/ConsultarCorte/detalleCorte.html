@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del corte</title>
+    <!--Links de Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <!--Links propios-->
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/ubicaciones.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
+    <script src="../js/detalleCorte.js" defer></script>
+</head>
+
+<body data-modulo="usuario">
+    <!--barra de navegacion comun del modulo de usuario-->
+    <nav class="navbar navbar-expand-md app-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../Perfil/inicioUsuario.html">
+                <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="nav-logo">
+                Cortes de Agua
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/inicioUsuario.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="../ConsultarCorte/interrupciones.html">Cortes de agua</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../ConsultarCorte/historialcortes.html">Historial</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/notificaciones.html">Notificaciones <span class="badge rounded-pill nav-badge d-none" id="navNoLeidas"></span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/perfil.html">Perfil</a></li>
+                    <li class="nav-item d-none" id="navModoAdmin"><a class="nav-link" href="../ModuloAdministrativo/inicioAdmin.html">Modo admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-page container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../Perfil/inicioUsuario.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="interrupciones.html">Cortes de agua</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Detalle del corte</li>
+            </ol>
+        </nav>
+
+        <!--mensaje si el corte no existe o no se pudo cargar-->
+        <div id="mensajeDetalle" class="alert alert-danger d-none" role="alert"></div>
+
+        <div id="contenidoDetalle" class="d-none">
+            <!--aviso que solo ve el admin cuando el corte es un borrador-->
+            <div id="avisoBorrador" class="alert alert-warning d-none" role="status">
+                Este corte es un <strong>borrador</strong>. Los usuarios todavía no lo pueden ver.
+            </div>
+
+            <section class="app-card">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <p class="detail-code mb-1" id="codigoCorte"></p>
+                        <h1 class="page-title" id="tituloCorte"></h1>
+                    </div>
+                    <span class="status-badge" id="estadoCorte"></span>
+                </div>
+
+                <dl class="detail-grid">
+                    <div><dt>Provincia</dt><dd id="datoProvincia"></dd></div>
+                    <div><dt>Cantón</dt><dd id="datoCanton"></dd></div>
+                    <div><dt>Distrito</dt><dd id="datoDistrito"></dd></div>
+                    <div><dt>Comunidades afectadas</dt><dd id="datoComunidades"></dd></div>
+                    <div><dt>Fecha y hora de inicio</dt><dd id="datoInicio"></dd></div>
+                    <div>
+                        <dt id="etiquetaFin">Restablecimiento estimado</dt>
+                        <dd id="datoFin"></dd>
+                    </div>
+                    <div><dt>Motivo de la interrupción</dt><dd id="datoMotivo"></dd></div>
+                    <div><dt>Última actualización</dt><dd id="datoActualizacion"></dd></div>
+                </dl>
+
+                <p class="small text-muted-app" id="notaEstimado">
+                    La hora de restablecimiento es una estimación y puede cambiar. Aquí siempre se muestra la más reciente.
+                </p>
+
+                <div id="bloqueObservaciones" class="d-none">
+                    <h2 class="detail-subtitle">Observaciones</h2>
+                    <p id="datoObservaciones"></p>
+                </div>
+
+                <div id="bloqueActualizaciones" class="d-none">
+                    <h2 class="detail-subtitle">Actualizaciones</h2>
+                    <ul class="update-list" id="listaActualizaciones"></ul>
+                </div>
+            </section>
+
+            <!--resenas o comentarios de los usuarios-->
+            <section class="app-card">
+                <h2 class="section-title">Comentarios</h2>
+
+                <form id="formComentario" class="mb-4 d-none" novalidate>
+                    <label for="comentario" class="form-label">Deja tu comentario</label>
+                    <textarea id="comentario" class="form-control" rows="3" maxlength="500" placeholder="Ej. En mi barrio el agua volvió antes de lo indicado"></textarea>
+                    <div class="invalid-feedback">Escribe un comentario antes de enviarlo</div>
+                    <div id="mensajeComentario" class="alert d-none mt-3" role="alert" aria-live="polite"></div>
+                    <button type="submit" class="btn btn-login mt-3" id="btnComentar">Publicar comentario</button>
+                </form>
+
+                <ul class="comment-list" id="listaComentarios"></ul>
+                <p class="text-muted-app d-none" id="sinComentarios">Todavía no hay comentarios para este corte.</p>
+            </section>
+        </div>
+
+        <a href="interrupciones.html" class="btn btn-outline-primary" id="btnRegresar">Regresar a los resultados</a>
+
+        <p class="footer-text text-center">Infórmate - Prepárate - Conecta</p>
+    </main>
+</body>
+</html>

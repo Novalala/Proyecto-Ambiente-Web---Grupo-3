@@ -14,11 +14,11 @@
     <script src="../js/configuracionperfil.js" defer></script>
 </head>
 
-<body>
-    <!--Barra de navegacion-->
+<body data-modulo="usuario">
+   
     <nav class="navbar navbar-expand-md app-navbar">
         <div class="container">
-            <a class="navbar-brand" href="inicio.html">
+            <a class="navbar-brand" href="../Perfil/inicioUsuario.html">
                 <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="nav-logo">
                 Cortes de Agua
             </a>
@@ -27,10 +27,12 @@
             </button>
             <div class="collapse navbar-collapse" id="menuPrincipal">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="inicio.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/inicioUsuario.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../ConsultarCorte/interrupciones.html">Cortes de agua</a></li>
                     <li class="nav-item"><a class="nav-link" href="../ConsultarCorte/historialcortes.html">Historial</a></li>
-                    <li class="nav-item"><a class="nav-link" href="notificaciones.html">Notificaciones</a></li>
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="perfil.html">Perfil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Perfil/notificaciones.html">Notificaciones <span class="badge rounded-pill nav-badge d-none" id="navNoLeidas"></span></a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="../Perfil/perfil.html">Perfil</a></li>
+                    <li class="nav-item d-none" id="navModoAdmin"><a class="nav-link" href="../ModuloAdministrativo/inicioAdmin.html">Modo admin</a></li>
                 </ul>
             </div>
         </div>
@@ -131,8 +133,10 @@
                 </div>
                 <div class="col-md-4">
                     <label for="distrito" class="form-label">Distrito</label>
-                    <input type="text" class="form-control" id="distrito" name="distrito" placeholder="Ingresa tu distrito" required>
-                    <div class="invalid-feedback">Ingresa tu distrito</div>
+                    <select class="form-select" id="distrito" name="distrito" required disabled>
+                        <option value="">Selecciona un distrito</option>
+                    </select>
+                    <div class="invalid-feedback">Selecciona tu distrito</div>
                 </div>
             </div>
 

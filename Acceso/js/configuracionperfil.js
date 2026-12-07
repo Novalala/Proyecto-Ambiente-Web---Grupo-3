@@ -18,18 +18,17 @@ document.addEventListener("DOMContentLoaded", () => {
     let correoOriginal = "";
 
     /*Selecciones de ubicacion*/
-    llenarProvincias(provincia);
-    provincia.addEventListener("change", () => llenarCantones(provincia.value, canton));
+    const ubicacionesListas = enlazarUbicaciones(provincia, canton, distrito);
 
     /*Carga los datos actuales del usuario*/
-    obtenerUsuario().then(usuario => {
+    obtenerUsuario().then(async usuario => {
         nombre.value = usuario.nombre;
         correo.value = usuario.correo;
         correoOriginal = usuario.correo;
-        provincia.value = usuario.provincia;
-        llenarCantones(usuario.provincia, canton);
-        canton.value = usuario.canton;
-        distrito.value = usuario.distrito;
+        await ubicacionesListas;
+        await ponerUbicacion(provincia, canton, distrito, usuario.provincia_id, usuario.canton_id, usuario.distrito_id);
+    }).catch(() => {
+        mostrarMensaje(mensaje, "No se pudieron cargar tus datos. Recarga la página.", "danger");
     });
 
     /*Botones Mostrar / Ocultar*/

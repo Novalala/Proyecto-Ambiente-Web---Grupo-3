@@ -881,3 +881,155 @@ fieldset.is-disabled{
     }
 }
 
+
+/* =========================================================
+   CAMBIO: estilos nuevos para las pantallas que se agregaron
+   (consultar cortes, detalle, notificaciones). no se toco nada de arriba
+   ========================================================= */
+
+/*Numerito de notificaciones sin leer en la barra*/
+.nav-badge{
+    background-color: var(--blanco);
+    color: var(--azul-oscuro);
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+/*Etiquetas de estado que faltaban*/
+.badge-activo{
+    background-color: #FCE4E4;
+    color: #C62828;
+}
+
+.badge-programado{
+    background-color: #FFF3D6;
+    color: #8A5A00;
+}
+
+/*Titulo del corte en la tabla de consultar cortes*/
+.link-corte{
+    color: var(--azul-oscuro);
+    text-decoration: none;
+}
+
+.link-corte:hover{
+    color: var(--azul-agua);
+    text-decoration: underline;
+}
+
+/*Paginacion con los colores del proyecto*/
+.pagination .page-link{
+    color: var(--azul-agua);
+}
+
+.pagination .page-item.active .page-link{
+    background-color: var(--azul-agua);
+    border-color: var(--azul-agua);
+    color: var(--blanco);
+}
+
+/*Actualizaciones y comentarios del detalle*/
+.update-list,
+.comment-list,
+.notif-list{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.update-list li{
+    border-left: 3px solid var(--azul-celeste);
+    padding: 6px 0 6px 14px;
+    margin-bottom: 10px;
+}
+
+.comment-item{
+    padding: 14px 0;
+    border-bottom: 1px solid #E6EEF5;
+}
+
+.comment-item:last-child{
+    border-bottom: none;
+}
+
+/*Lista de notificaciones*/
+.notif-item{
+    display: flex;
+    gap: 14px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #E6EEF5;
+}
+
+.notif-item:last-child{
+    border-bottom: none;
+}
+
+.notif-item.no-leida{
+    background-color: #F3F9FE;
+}
+
+.notif-punto{
+    width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    border: 2px solid #CCD9E5;
+}
+
+.notif-item.no-leida .notif-punto{
+    background-color: var(--azul-agua);
+    border-color: var(--azul-agua);
+}
+
+.notif-item.no-leida .notif-mensaje{
+    font-weight: bold;
+}
+
+.notif-tipo{
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--azul-gris);
+}
+
+.notif-programado{
+    color: #8A5A00;
+}
+
+.notif-actualizacion{
+    color: #C62828;
+}
+
+.notif-restablecimiento{
+    color: #146C43;
+}
+
+.btn-link-app{
+    color: var(--azul-agua);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-link-app:hover{
+    color: var(--azul-oscuro);
+    text-decoration: underline;
+}
+
+.btn-sm-app{
+    padding: 8px 14px !important;
+}
+
+/*En celular la descripcion del corte ocupa todo el ancho de la tarjeta*/
+@media (max-width: 576px){
+    .history-table td[data-label="Descripción"]{
+        display: block;
+        text-align: left;
+    }
+
+    .history-table td[data-label="Descripción"]::before{
+        display: none;
+    }
+}

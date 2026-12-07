@@ -136,3 +136,126 @@ footer {
     color: var(--blanco);
     text-align: center;
 }
+
+/*Estados*/
+.estado {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estado-activo {
+    background-color: #fce4e4;
+    color: #c62828;
+}
+
+.estado-programado {
+    background-color: #fff3cd;
+    color: #946200;
+}
+
+.estado-finalizado {
+    background-color: #d1e7dd;
+    color: #146c43;
+}
+/* =========================================================
+   CAMBIO: estilos nuevos (barra activa, tarjetas de inicio, acciones de la tabla).
+   no se toco nada de arriba
+   ========================================================= */
+
+/*Opcion activa de la barra del modulo administrativo*/
+.barra a.activo {
+    border-bottom: 2px solid var(--blanco);
+    padding-bottom: 2px;
+}
+
+.barra nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 0;
+}
+
+/*Tarjetas de publicados y borradores*/
+.resumen-4 {
+    background-color: var(--azul-agua);
+    color: var(--blanco);
+}
+
+.resumen-5 {
+    background-color: var(--azul-gris);
+    color: var(--blanco);
+}
+
+/*Inicio del usuario*/
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-consultar {
+    background-color: var(--azul-agua);
+    color: var(--blanco);
+    font-weight: bold;
+}
+
+.btn-consultar:hover {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+.tarjeta-corte .card-title {
+    text-align: left;
+}
+
+.detalle-corte {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.link-tarjeta {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--azul-agua);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.panel-seccion:hover {
+    transform: none;
+}
+
+.lista-avisos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-avisos li {
+    padding: 10px 0;
+    border-bottom: 1px solid #E6EEF5;
+}
+
+.lista-avisos li:last-child {
+    border-bottom: none;
+}
+
+.lista-avisos a {
+    color: var(--azul-oscuro);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.lista-avisos a:hover {
+    color: var(--azul-agua);
+    text-decoration: underline;
+}
+
+/*Botones de acciones en la tabla de gestion*/
+.acciones .btn {
+    margin: 2px;
+}

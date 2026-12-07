@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -10,24 +10,26 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!--Links propios-->
     <link rel="stylesheet" href="../css/panel.css">
-    <script src=""></script>
+    <script src="../js/ubicaciones.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/gestionCortes.js"></script>
 </head>
-<header>
-    <div class="barra">
-        <div class="barra-logo">
-            <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="logo">
-            <strong>Gestión de Cortes</strong>
-        </div>
-        <nav>
-            <a href="../ModuloAdministrativo/inicioAdmin.html">Panel</a>
-            <a href="../ModuloAdministrativo/gestionCortes.html">Gestión de cortes</a>
-            <a href="../Login/login.html">Notificaciones</a>
-            <a href="../ModuloAdministrativo/perfil.html">Perfil</a>
-        </nav>
-    </div>
-</header>
 
-<body>
+<body data-modulo="admin">
+    <header>
+        <div class="barra">
+            <div class="barra-logo">
+                <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="logo">
+                <strong>Cortes de Agua - Administración</strong>
+            </div>
+            <nav>
+            <a href="../ModuloAdministrativo/inicioAdmin.html">Inicio</a>
+            <a href="../ModuloAdministrativo/gestionCortes.html" class="activo" aria-current="page">Gestión de cortes</a>
+            <a href="../ModuloAdministrativo/notificaciones.html">Notificaciones</a>
+            <a href="../ModuloAdministrativo/perfil.html">Perfil</a>
+            </nav>
+        </div>
+    </header>
     <div class="container mt-4 header-section">
         <div>
             <h2><strong>Gestión de cortes</strong></h2>
@@ -42,15 +44,17 @@
         <p><strong>Filtros</strong></p>
         <div class="filtros-contenido">
             <div>
-                <label for="ubicacion">Ubicación:</label>
-                <input type="text" id="ubicacion" class="form-control" placeholder="Ingrese ubicación">
+                <!--CAMBIO: este campo ahora tambien busca por titulo, sirve como buscador-->
+                <label for="ubicacion">Buscar (título o ubicación):</label>
+                <input type="text" id="ubicacion" class="form-control" placeholder="Ej. San Miguel">
             </div>
             <div>
                 <label for="fecha">Fecha inicio:</label>
                 <input type="date" id="fecha" class="form-control">
             </div>
             <div>
-                <label for="fecha">hora inicio:</label>
+                <!--CAMBIO: el label apuntaba a "fecha", ahora apunta al campo de hora-->
+                <label for="hora">Hora inicio:</label>
                 <input type="time" id="hora" class="form-control">
             </div>
             <div>
@@ -64,7 +68,7 @@
             </div>
         </div>
         <div>
-            <button class="btn btn-primary mt-2">Filtrar</button>
+            <button type="button" id="btnFiltrar" class="btn btn-primary mt-2">Filtrar</button>
         </div>
     </div>
     <div class="container mt-4">
@@ -77,38 +81,19 @@
                     <th>Fecha y hora de inicio</th>
                     <th>Fecha y hora de finalización</th>
                     <th>Estado</th>
+                    <!--CAMBIO: columna nueva de visibilidad (publicado o borrador)-->
+                    <th>Visibilidad</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="tablaCortes">
                 <!-- Datos de cortes -->
-                <tr>
-                    <td>1</td>
-                    <td>San José, Desamparados, San Miguel</td>
-                    <td>2026-11-01 6:00</td>
-                    <td>2026-11-01 9:00</td>
-                    <td>Publicado</td>
-                    <td>
-                        <a href="editarCorte.html" class="btn btn-primary">Editar</a>
-                        <a href="eliminarCorte.html" class="btn btn-danger">Eliminar</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Alajuela, San Carlos, La Fortuna</td>
-                    <td>2026-11-03 8:00</td>
-                    <td>2026-11-03 12:00</td>
-                    <td>Borrador</td>
-                    <td>
-                        <a href="editarCorte.html" class="btn btn-primary">Editar</a>
-                        <a href="eliminarCorte.html" class="btn btn-danger">Eliminar</a>
-                    </td>
-                </tr>
             </tbody>
         </table>
     </div>
+
     <div class="container mt-4">
-        <p>Mostrando 2 de 2 registros</p>
+        <p id="contadorRegistros">Cargando registros...</p>
     </div>
 </body>
 

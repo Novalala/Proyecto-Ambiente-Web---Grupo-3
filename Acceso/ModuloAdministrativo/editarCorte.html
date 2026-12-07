@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -10,70 +10,99 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!--Links propios-->
     <link rel="stylesheet" href="../css/panel.css">
-    <script src=""></script>
+    <script src="../js/ubicaciones.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/validarCorte.js"></script>
+    <script src="../js/editarCorte.js"></script>
 </head>
-<header>
-    <div class="barra">
-        <div class="barra-logo">
-            <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="logo">
-            <strong>Editar corte</strong>
-        </div>
-        <nav>
-            <a href="../ModuloAdministrativo/inicioAdmin.html">Panel</a>
-            <a href="../ModuloAdministrativo/gestionCortes.html">Gestión de cortes</a>
-            <a href="../Login/login.html">Notificaciones</a>
-            <a href="../ModuloAdministrativo/perfil.html">Perfil</a>
-        </nav>
-    </div>
-</header>
 
-<body>
+
+<body data-modulo="admin">
+
+    <header>
+        <div class="barra">
+            <div class="barra-logo">
+                <img src="../../img/logo.png" alt="Logo de Cortes de Agua Costa Rica" class="logo">
+                <strong>Cortes de Agua - Administración</strong>
+            </div>
+            <nav>
+            <a href="../ModuloAdministrativo/inicioAdmin.html">Inicio</a>
+            <a href="../ModuloAdministrativo/gestionCortes.html" class="activo" aria-current="page">Gestión de cortes</a>
+            <a href="../ModuloAdministrativo/notificaciones.html">Notificaciones</a>
+            <a href="../ModuloAdministrativo/perfil.html">Perfil</a>
+            </nav>
+        </div>
+    </header>
     <div class="container mt-4 header-section">
         <div>
             <h2><strong>Editar corte</strong></h2>
             <p>Aquí puedes editar los detalles de un corte de agua programado.</p>
+            <p class="text-muted mb-0" id="infoActual">Cargando información del corte...</p>
         </div>
         <div>
-            <a href="../ModuloAdministrativo/gestionCortes.html" class="btn btn-success">Guardar</a>
+ 
+            <button type="button" id="btnGuardar" class="btn btn-success">Guardar cambios</button>
             <a href="../ModuloAdministrativo/gestionCortes.html" class="btn btn-secondary">Cancelar</a>
         </div>
     </div>
     <div class="container mt-4 p-3 border rounded">
-        <form>
+        <form id="formCorte" novalidate>
             <div class="row g-3">
                 <div class="col-12">
                     <label for="titulo" class="form-label">Título</label>
-                    <input type="text" id="titulo" class="form-control" placeholder="Corte programado en San José">
+                    <input type="text" id="titulo" class="form-control" maxlength="100" placeholder="Corte programado en San José" required>
                 </div>
+
 
                 <div class="col-md-4">
                     <label for="provincia" class="form-label">Provincia</label>
-                    <input type="text" id="provincia" class="form-control" placeholder="San José">
+                    <select id="provincia" class="form-select" required>
+                        <option value="">Seleccione una provincia</option>
+                    </select>
                 </div>
 
                 <div class="col-md-4">
                     <label for="canton" class="form-label">Cantón</label>
-                    <input type="text" id="canton" class="form-control" placeholder="Desamparados">
+                    <select id="canton" class="form-select" required disabled>
+                        <option value="">Seleccione un cantón</option>
+                    </select>
                 </div>
 
                 <div class="col-md-4">
                     <label for="distrito" class="form-label">Distrito</label>
-                    <input type="text" id="distrito" class="form-control" placeholder="San Miguel">
+                    <select id="distrito" class="form-select" required disabled>
+                        <option value="">Seleccione un distrito</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="comunidades" class="form-label">Comunidades afectadas <small class="text-muted">(opcional)</small></label>
+                    <input type="text" id="comunidades" class="form-control" maxlength="255" placeholder="Ej. Barrio La Capri, Calle Valverde">
                 </div>
 
                 <div class="col-12">
                     <label for="fechaInicio" class="form-label">Fecha de inicio</label>
-                    <input type="date" id="fechaInicio" class="form-control">
+                    <input type="date" id="fechaInicio" class="form-control" required>
                 </div>
 
                 <div class="col-12">
                     <label for="horaInicio" class="form-label">Hora de inicio</label>
-                    <input type="time" id="horaInicio" class="form-control">
+                    <input type="time" id="horaInicio" class="form-control" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="fechaFin" class="form-label">Fecha estimada de restablecimiento</label>
+                    <input type="date" id="fechaFin" class="form-control" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="horaFin" class="form-label">Hora estimada de restablecimiento</label>
+                    <input type="time" id="horaFin" class="form-control" required>
                 </div>
 
                 <div class="col-12">
                     <label for="estado" class="form-label">Estado</label>
-                    <select id="estado" class="form-select">
+                    <select id="estado" class="form-select" required>
                         <option value="">Seleccione estado</option>
                         <option value="programado">Programado</option>
                         <option value="activo">Activo</option>
@@ -82,16 +111,28 @@
                 </div>
 
                 <div class="col-12">
-                    <label for="razon" class="form-label">Razón</label>
-                    <textarea id="razon" class="form-control" rows="4"
-                        placeholder="El corte fue programado por motivos de mantenimiento"></textarea>
+                    <label for="razon" class="form-label">Motivo del corte</label>
+                    <textarea id="razon" class="form-control" rows="2" maxlength="255"
+                        placeholder="El corte fue programado por motivos de mantenimiento" required></textarea>
                 </div>
 
                 <div class="col-12">
-                    <label for="borrador" class="form-label">Borrador</label>
+                    <label for="observaciones" class="form-label">Descripción u observaciones <small class="text-muted">(opcional)</small></label>
+                    <textarea id="observaciones" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label for="actualizacion" class="form-label">Registrar una actualización <small class="text-muted">(opcional)</small></label>
+                    <textarea id="actualizacion" class="form-control" rows="2" maxlength="255"
+                        placeholder="Ej. Se atrasa el restablecimiento por trabajos adicionales"></textarea>
+                </div>
+
+                <div class="col-12">
                     <input type="checkbox" id="borrador" class="form-check-input">
+                    <label for="borrador" class="form-label">Borrador (los usuarios no lo ven mientras esté marcado)</label>
                 </div>
             </div>
         </form>
     </div>
 </body>
+</html>
